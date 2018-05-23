@@ -1,3 +1,5 @@
 Welcome to the TOSLE-collaborators wiki!
 
-[[Prepare your environment]]
+**Wiki FR**
+[[Préparer votre environnement]]
+[[Utilisation des modals]]
