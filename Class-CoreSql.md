@@ -4,6 +4,8 @@ CoreSql est une class PHP qui va nous permettre d’interagir avec notre base de
 
 **Il est important de spécifie que l'on appel jamais la class CoreSql directement, nous devons passer par un model**
 
+***
+
 ## Utilisation de base
 
 ### Le constructeur
@@ -19,7 +21,7 @@ Il s'agit d'une fonction appelé automatiquement par la fonction **save**. Elle 
 **save** est une fonction primordiale, elle permet de gérer les **INSERT** et les **UPDATE**. Son fonctionnement pour déterminer le type de requête à effectuer est simple. Elle récupère l'attribut **'id'** du modèle et détecte s'il est **null** ou pas. S'il est null, c'est un **INSERT**, sinon, s'il a une valeur, c'est qu'il s'agit d'une **UPDATE**.
 
 **save** ne prend aucun paramètre, il faut juste réaliser les **setter** sur nos modèles et faire un appel de la fonction **save** qui va automatiquement ajouter en base nos modifications.
-
+***
 ## Utilisation avancée pour le SELECT
 CoreSql possède une légère amélioration pour gérer le cas de nos requêtes SELECT. Nous avons réalisés des setters pour tous les types de condition que le **SELECT** peut avoir. On retrouve donc un setter pour : 
 * le WHERE
@@ -73,5 +75,23 @@ Comme on peut le voir, c'est un tableau avec **clé** / **valeur** où la clé e
 Moins compliqué que le **WHERE** non ? :smiley: 
 
 ### LIMIT / OFFSET
+Afin de pouvoir générer des requêtes SELECT de manière simple et pour faire dans la continuité du **WHERE** et du **ORDER BY**, une fonction de type **setter** pour la partie **LIMIT** a été créée.
+
+Voici la fonction : `public function setLimitParameter($limit, $offset = 0)`
+
+Pas de tableau pour cette fonction, juste des paramètres de type "integer". Voici l'utilisation de notre fonction : 
+* **$limite** prend le nombre de ligne à sélectionner
+* **$offset** correspond à la ligne de départ pour la sélection, par défaut à 0
+
+Exemple 1 : "Nous souhaitons prendre les 5 premières entrées de notre table"
+* `$object->setLimitParameter(5)`
+OU
+* `$object->setLimitParameter(5, 0)`
+
+Exemple 2 : "Nous souhaitons prendre les 5 entrées de notre table, mais ne pas sélectionner les X premières"
+* `$object->setLimitParameter(5, X)`
+
+N.B : Pour cet exemple, nous partons du principe que notre **$object** a été correctement initialisé
 
 ### LEFT JOIN
+Fonction cruciale de notre noyau. La fonction permettant d'initialiser le **LEFT JOIN**
