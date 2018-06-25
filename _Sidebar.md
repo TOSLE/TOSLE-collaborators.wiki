@@ -1,3 +1,3 @@
 # Navigation
-## Le BackOffice
+**Le BackOffice**
 * [[Le noyau de TOSLE]]
