@@ -27,5 +27,37 @@ CoreSql possède une légère amélioration pour gérer le cas de nos requêtes 
 * le LIMIT BY / OFFSET
 * le LEFT JOIN
 
-### WHERE
+Nous verrons après la récupération de données.
 
+### WHERE
+Nous avons tenté de réaliser un setter pour cette partie du select, qui soit le plus simple possible. C'est pour cela que notre setter ne prend qu'au maximum, 2 paramètres, l'un d'eux étant optionnel.
+
+Voici la fonction : `public function setWhereParameter($parameterAnd, $parameterOr = null)`
+
+Comme nous pouvons le voir, elle a bien deux paramètres. Le premier **parameterAnd** contient un tableau qui va concernant la partie "AND" du **WHERE**. Le second, optionnel car moins utilisés dans notre projet, contient la partie "OR". La décision de le rendre optionnel à été adopté pour simplifié les appels qui peuvent être fait de la façon suivante : `$object->setWhereParameter($parameterAnd)`
+
+** Bien faire son setter
+
+Pour bien réaliser le setter, on doit lui envoyer un ou deux tableaux. Voici la forme qu'ils doivent avoir : 
+* parameterAnd : `$parameterAnd = ['LIKE' => ['colonneName' => 'value'], 'NOT LIKE => ['colonneName' => 'value']];` 
+* parameterOr : `$parameterAnd = ['LIKE' => ['colonneName' => 'value'], 'NOT LIKE => ['colonneName' => 'value']];`  
+
+La composition des tableaux est simple et ne comporte pas d'obligation d'ordre. Par exemple, vous pouvez spécifier les "NOT LIKE" en premier et les colonnes peuvent être setter dans n'importe quel ordre. Mais revenons à leur composition.
+
+Nous avons deux tableaux pour deux catégories, les **OR** et les **AND**. Les deux ont la même structure, ils contiennent au plus, deux sous tableaux a placer dans l'ordre que l'on souhaite. Ces deux sous tableaux ont besoin d'avoir en **key** : 
+* **LIKE**
+* **NOT LIKE**
+
+Encore une fois les deux fonctionnent de la même manière, en clé (**key**) nous retrouverons le nom de l'attribut, la colonne sans la base (ce qui est après le "_") et en valeur, le critère de recherche.
+
+Ainsi : 
+* `$parameterAnd = ['LIKE' => ['id' => '5'], 'NOT LIKE => ['title' => 'test']];` 
+
+donnera : `WHERE article_id LIKE '5' AND article_title NOT LIKE 'test'`
+
+NB : La requête précédente est un exemple !  
+### ORDER BY
+
+### LIMIT BY / OFFSET
+
+### LEFT JOIN
