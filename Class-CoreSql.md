@@ -24,7 +24,7 @@ Il s'agit d'une fonction appelé automatiquement par la fonction **save**. Elle 
 CoreSql possède une légère amélioration pour gérer le cas de nos requêtes SELECT. Nous avons réalisés des setters pour tous les types de condition que le **SELECT** peut avoir. On retrouve donc un setter pour : 
 * le WHERE
 * le ORDER BY
-* le LIMIT BY / OFFSET
+* le LIMIT / OFFSET
 * le LEFT JOIN
 
 Nous verrons après la récupération de données.
@@ -56,8 +56,11 @@ Ainsi :
 donnera : `WHERE article_id LIKE '5' AND article_title NOT LIKE 'test'`
 
 NB : La requête précédente est un exemple !  
-### ORDER BY
 
-### LIMIT BY / OFFSET
+### ORDER BY
+Afin de pouvoir générer des requêtes SELECT de manière simple et pour faire dans la continuité du **WHERE**, une fonction de type **setter** pour la partie **ORDER BY** a été créée.
+
+
+### LIMIT / OFFSET
 
 ### LEFT JOIN
