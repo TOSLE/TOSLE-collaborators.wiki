@@ -60,6 +60,17 @@ NB : La requête précédente est un exemple !
 ### ORDER BY
 Afin de pouvoir générer des requêtes SELECT de manière simple et pour faire dans la continuité du **WHERE**, une fonction de type **setter** pour la partie **ORDER BY** a été créée.
 
+Voici la fonction : `public function setOrderByParameter($arrayOrder)`
+
+Ici, nous n'avons pas de paramètre optionnel, mais un tableau. Ce tableau est plus simple à l'utilisation que notre setter **WHERE**. Voici l'utilisation de notre fonction : 
+
+Déclaration : `$arrayOrder = ['columnName' => 'ASC', 'columnName' => 'DESC']`
+
+Comme on peut le voir, c'est un tableau avec **clé** / **valeur** où la clé est notre nom de colonne sans la base de notre table, à savoir ce qui se trouve après le '_' et la valeur correspond à : 
+* ASC -> Croissant
+* DESC -> Décroissant
+
+Moins compliqué que le **WHERE** non ? :smiley: 
 
 ### LIMIT / OFFSET
 
