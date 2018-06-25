@@ -4,10 +4,8 @@ Welcome to the TOSLE-collaborators wiki!
 ## Espace de travail
 [[Préparer votre environnement]]
 
-## FrontOffice
-
 ## BackOffice
 [[Le noyau de TOSLE]]
 
-## TOSLE modals
+## Modals
 [[Utilisation des modals]]
