@@ -1,5 +1,5 @@
 # Welcome on wiki TOSLE
 
-[[Wiki FR]]
-
-[[Wiki EN]]
+## Select your version
+* [[Wiki FR]]
+* [[Wiki EN]]
