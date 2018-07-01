@@ -44,6 +44,9 @@ foreach($arrayRetournerParLaFonction as $blog){
 /*
 Ici, avec $blog, on peut utiliser les méthodes du model BLOG, à savoir les GETTER et SETTER
 */
+echo $blog->getId();
+echo '<br>';
+echo $blog->getTitle();
 }
 </pre>
 
