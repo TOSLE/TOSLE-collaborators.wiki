@@ -1,4 +1,5 @@
 # Les éléments du noyau
 
 ## Interagir avec la BDD 
-[[Appliquer des paramètres aux SELECTS]]
+[[Appliquer des paramètres aux SELECT]]
+[[Réaliser un SELECT]]
