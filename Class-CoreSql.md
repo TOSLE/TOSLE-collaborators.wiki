@@ -95,3 +95,43 @@ N.B : Pour cet exemple, nous partons du principe que notre **$object** a été c
 
 ### LEFT JOIN
 Fonction cruciale de notre noyau. La fonction permettant d'initialiser le **LEFT JOIN**
+
+**Comment elle marche ?**
+
+Voici la fonction : `public function setLeftJoin($joinParameter, $whereParameter = null)`
+
+Comment on peut le voir, elle a un paramètre obligatoire et un paramètre optionnel. On peut en effet rajouter un paramètre **WHERE** que l'on veut dans notre table **JOIN**. 
+
+Le paramètre important est donc le premier. Pour utiliser cette fonction, c'est très simple : 
+<pre> 
+$joinParameter = [
+ "table_to_join" => [
+ "columnName_in_origin_table"
+ ]
+];
+</pre>
+**table_to_join**, c'est le nom de notre table de jointure, il ne faut pas spécifier la partie du nom avant le "_". Pour notre cas, on ne spécifie donc pas "tosle_".
+
+**columnName_in_origin_table**, c'est un point **CRUCIAL**, on donne le nom de la colonne à joindre dans notre table d'origine ! 
+Par exemple : 
+Nous avons nos blog et voulons rechercher des catégories de nos blogs...
+<pre> 
+$joinParameter = [
+ "categoryblog" => [
+ "blog_id"
+ ]
+];
+</pre>
+
+** Le paramètre WHERE**
+
+Le tableau à spécifier est le même, seulement, on rajoute une valeur à notre colonne.
+
+Pour appliquer le **WHERE**, c'est le même procédé pour le nom de colonne, on spécifie la table d'origine : 
+<pre>
+$whereParameter = [
+"categoryblog" => [
+"blog_id" => $value
+]
+];
+</pre>
