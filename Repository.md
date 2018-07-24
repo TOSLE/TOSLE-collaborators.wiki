@@ -12,6 +12,8 @@ Par exemple la fonction addfile herite des setters de la class comme en temoigne
  
 
 
+
+{
 Public function addFile($_file, $_configForm, $_destination, $_comment)
     {
         $directoryDestination = CoreFile::testStaticDirectory($_destination);
