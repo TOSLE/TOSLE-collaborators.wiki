@@ -12,7 +12,7 @@ Les controllers sont les chefs d'orchestre de notre cms elles affectent les fonc
 
 Nous avons le editAction qui va nous permettre d'affecter l'édition d'un bloc bien définis et l'affecter à la vue qu'il vous . 
 
-   function editAction($params)
+   > function editAction($params)
     {
         $routes = Access::getSlugsById();
         if(isset($params["URI"][0])){
@@ -56,6 +56,6 @@ Nous avons le editAction qui va nous permettre d'affecter l'édition d'un bloc b
         } else {
             header('Location:'.$routes['dashboard_blog']);
         }
-        $View->setData('controller', "DashboardController");
+        $View->setData('controller', "DashboardController");> 
     }
 
