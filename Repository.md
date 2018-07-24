@@ -6,14 +6,14 @@ Le Fileclasse.php herite de FileRepository.php  La construction se fait dons en 
 
 
 
-Par exemple la fonction addfile herite des setters de la class comme en temoigne l'exemple : 
+# Par exemple la fonction addfile herite des setters de la class comme en temoigne l'exemple : 
 
 
  
 
 
 
-{
+
 Public function addFile($_file, $_configForm, $_destination, $_comment)
     {
         $directoryDestination = CoreFile::testStaticDirectory($_destination);
