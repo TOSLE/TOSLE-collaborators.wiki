@@ -10,7 +10,7 @@ Les controllers sont les chefs d'orchestre de notre cms elles affectent les fonc
 
 # Exemple :
 
-Nous avons le editAction qui va nous permettre d'affecter l'édition d'un bloc bien définis et l'affecter à la vue qu'il vous . 
+Nous avons le editAction qui va nous permettre d'affecter l'édition d'un bloc bien définis et l'affecter à la vue. 
 
    > function editAction($params)
     {
