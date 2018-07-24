@@ -14,7 +14,7 @@ Cette fonction retourne les commentaires appartenant à un utilisateur, permet l
 
 
 
-public function getBlogCommentByIdentifier($_identifier, $_value)
+ public function getBlogCommentByIdentifier($_identifier, $_value)
     {
         switch($_identifier){
             case 'getuser':
