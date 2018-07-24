@@ -1,17 +1,18 @@
-## Le dossier Repository hérite du dossier Models situé dans le src il permet de construire les fonctions necessaire à la production des données auxquels y correspond. 
+ Le dossier Repository hérite du dossier Models situé dans le src il permet de construire les fonctions necessaire à la production des données auxquels y correspond. 
 
 Par exemple : 
 
-## le Fileclasse.php herite de FileRepository.php 
-
-## La construction se fait dons en heritant de la class qui elle meme herite de la base de donnée.
+Le Fileclasse.php herite de FileRepository.php  La construction se fait dons en heritant de la class qui elle meme herite de la base de donnée.
 
 
 
 Par exemple la fonction addfile herite des setters de la class comme en temoigne l'exemple : 
 
 
- Public function addFile($_file, $_configForm, $_destination, $_comment)
+ 
+
+
+Public function addFile($_file, $_configForm, $_destination, $_comment)
     {
         $directoryDestination = CoreFile::testStaticDirectory($_destination);
 
