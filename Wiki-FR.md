@@ -5,7 +5,7 @@ Welcome to the TOSLE-collaborators wiki!
 [[Préparer votre environnement]]
 
 ## BackOffice
-[[Le noyau de TOSLE]]
+[[Kernel]]
 
 ## Modals
 [[Utilisation des modals]]
